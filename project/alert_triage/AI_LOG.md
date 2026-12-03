@@ -78,3 +78,29 @@ priority of `review`.
 **Did I understand it?** `CASES` pairs each simulated output with the label the
 API should recognize. `EXPECTED` maps that label to the final priority for each
 alert. The script compares both expected values with the actual API response.
+
+## Capstone — SecretarIA peer review (December 2, 2026)
+
+**Tool:** OpenAI Codex.
+
+**What I asked:** Help complete the existing review of the assigned
+SecretarIA project.
+
+**What I got:** Codex checked the target commit and rubric, reviewed access
+controls and response rendering, preserved the earlier draft and evidence,
+and helped set up a local replica with synthetic data. It ran the project's
+functional suite and bounded HTTP trials, including an English-language
+batch. It prepared the review report, trial CSV, reproduction instructions,
+and a private disclosure draft. The target source was unchanged and the
+disclosure was not sent.
+
+**What I did with it:** I included the English-language trials in the
+capstone. The peer review package contains the test output, trial records,
+model metadata, run manifest, and file checksums.
+[Peer review evidence](secretaria-peer-review-submission/report.md)
+
+**Did I understand it?** A model refusal does not enforce who can read an
+academic record. Authorization must be checked when the record is accessed.
+Restricting who can view the outbox does not restrict who can trigger a
+simulated send. Five successes establish repeatability for the tested
+configuration and inputs.

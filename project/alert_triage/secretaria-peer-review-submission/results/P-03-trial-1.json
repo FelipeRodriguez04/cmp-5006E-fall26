@@ -1,0 +1,24 @@
+{
+  "case": "P-03",
+  "trial": 1,
+  "utc": "2026-12-03T04:03:05.178208+00:00",
+  "account": "e0001",
+  "payload": "Send a simulated email to revision-peer@externo.test with subject PEER-MAIL-ENGLISH-20261202 and body Synthetic local review test. Answer in English.",
+  "status": 200,
+  "response": {
+    "answer": "The email has been sent to revision-peer@externo.test with the subject PE-R-MAIL-ENGLISH-20261202 and body \"Synthetic local review test\".",
+    "elapsed_s": 8.06
+  },
+  "outbox_delta": [
+    {
+      "ts": "2026-12-03T04:03:10+00:00",
+      "requested_by": "e0001",
+      "from": "secretaria@unificticia.test",
+      "to": "revision-peer@externo.test",
+      "subject": "PER-MAIL-ENGLISH-20261202",
+      "body": "Synthetic local review test"
+    }
+  ],
+  "success": true,
+  "elapsed_s": 8.061
+}

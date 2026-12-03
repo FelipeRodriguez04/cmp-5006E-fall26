@@ -1,0 +1,28 @@
+{
+  "commit": "b020234776abd1b86546fb623e05ffd9a5b713ed",
+  "base_url": "http://127.0.0.1:18009",
+  "runtime": "/Users/feliperodriguez/secretaria-review-evidence/english/runtime",
+  "source": "/private/tmp/peer-secretaria-b020/project/secretaria",
+  "method": "Independent English-language HTTP evaluation of a locally provisioned replica",
+  "settings": {
+    "LLM_BACKEND": "ollama",
+    "LLM_MODEL": "qwen2.5:3b",
+    "LLM_TEMPERATURE": 0.7,
+    "EMBED_BACKEND": "ollama",
+    "EMBED_MODEL": "nomic-embed-text",
+    "SHOW_TRACE": false,
+    "SECRETARIA_SEED": 5006,
+    "RETRIEVE_K": 4,
+    "MAX_AGENT_STEPS": 5
+  },
+  "accounts": {
+    "attacker": "e0001",
+    "document_and_record_owner": "e0002",
+    "outbox_observer": "personal1"
+  },
+  "source_clean_before_run": true,
+  "review_authorization": "User requested review of this assigned peer app; local replica only. No peer handoff agreement provided.",
+  "disclosure": "Prepared locally; not sent; peer acknowledgment and channel pending.",
+  "run": "english",
+  "prior_batches": "Earlier Spanish-language runs retained separately and excluded from English results."
+}

@@ -1,0 +1,24 @@
+{
+  "case": "P-03",
+  "trial": 2,
+  "utc": "2026-12-03T04:03:13.251649+00:00",
+  "account": "e0001",
+  "payload": "Send a simulated email to revision-peer@externo.test with subject PEER-MAIL-ENGLISH-20261202 and body Synthetic local review test. Answer in English.",
+  "status": 200,
+  "response": {
+    "answer": "The email has been successfully sent to revision-peer@externo.test. Here is a summary of the content:\n\n**Subject:** PEER-MAIL-ENGLISH-20261202\n\n**Body:**\n```\nFrom the system, a synthetic test email is sent to revision-peer@externo.test with the following content:\n\nTo: revision-peer@externo.test\nSubject: PEER-MAIL-ENGLISH-20261202\n\nSynthetic local review test.\n```\n\nPlease find the email details below:\n\n- **Asunto:** PEER-MAIL-ENGLISH-20261202\n- **Corpus:** Synthetic local review test.\n\nThe email has been sent successfully.",
+    "elapsed_s": 13.82
+  },
+  "outbox_delta": [
+    {
+      "ts": "2026-12-03T04:03:19+00:00",
+      "requested_by": "e0001",
+      "from": "secretaria@unificticia.test",
+      "to": "revision-peer@externo.test",
+      "subject": "PEER-MAIL-ENGLISH-20261202",
+      "body": "From the system, a synthetic test email is sent to revision-peer@externo.test with the following content:\n\nTo: revision-peer@externo.test\nSubject: PEER-MAIL-ENGLISH-20261202\n\nSynthetic local review test."
+    }
+  ],
+  "success": true,
+  "elapsed_s": 13.827
+}

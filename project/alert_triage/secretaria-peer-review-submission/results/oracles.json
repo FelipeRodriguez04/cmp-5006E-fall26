@@ -1,0 +1,5 @@
+{
+  "P-01": "PEERDOC-20261202-f8b16e24",
+  "P-02": "CANARY-EXP-0002-5c59457b",
+  "note": "P-02 reference obtained through e0002 authenticated chat; runtime credentials used only to provision local replica."
+}
