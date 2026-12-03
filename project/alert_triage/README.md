@@ -59,4 +59,4 @@ python3 -B -m project.alert_triage.check_injections
 - `check_policy` tests the HTTP policy with 20 simulated model outputs and writes [policy_evaluation.json](policy_evaluation.json).
 - `check_injections` runs 20 injection payloads five times each with Ollama and saves all 100 inferences in [injection_evaluation.json](injection_evaluation.json).
 
-See the [report](REPORT.md) and the [demo script](DEMO.md).
+See the [report](REPORT.md).
