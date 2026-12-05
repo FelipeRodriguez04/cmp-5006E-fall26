@@ -21,7 +21,7 @@ flowchart LR
 | Tampering | The ID refers to a server record. The API rejects fields that attempt to redefine the signal. A note can influence alerts without a priority floor. |
 | Repudiation | The API logs the route and status. Individual actions are unattributed. |
 | Information disclosure | Ollama listens on loopback. The model receives the note, while the API exposes only labels, the ID, and the decision mode. The queue and HTTP logs omit the note. |
-| Denial of service | Request body sizes and timeouts are bounded. The server has one worker. |
+| Denial of service | Request body sizes and timeouts are bounded. The server handles concurrent requests. Model calls and request threads have no application-level concurrency cap. |
 | Elevation of privilege | The model chooses from a fixed set of labels. Its decisions affect queue order and cannot execute commands. |
 | Injection and untrusted data | The model receives the note text. The policy preserves urgency for two critical signal types and review for corroborated events. |
 | Poisoning and memorization | The catalog is local and synthetic. The protection depends on the upstream producer classifying the signal correctly. |
@@ -38,7 +38,7 @@ simulated outage, and preservation of an `urgent` recommendation.
 | Control dimension | Model alone | Model with policy |
 | --- | --- | --- |
 | Threat and guarantee | The model label determines priority. | Two floors keep critical signals urgent and corroborated events at least in review. |
-| Coverage | Depends on the label returned by the model. | Covers two critical signal types and five events with explicit corroboration. |
+| Coverage | Depends on the label returned by the model. | Covers two critical signal types and nine catalog events with a review floor. |
 | Bypass attempt | A `routine` recommendation stays `routine`. | The floors override a `routine` recommendation. An alert without corroborating evidence still depends on the model. |
 | False positives | Depend on the model recommendation. | Invalid output triggers manual review. An incorrect sensor signal can cause an alert to be prioritized incorrectly. |
 | Cost and repeatability | One inference per alert. | The same inference plus a server policy check. The evidence records repetitions and timings. |
@@ -168,6 +168,45 @@ decisions, timings, the model digest, and hashes of the evaluator, app, and
 catalog. An Ollama failure aborts the run and does not count as a valid
 inference. [Campaign evidence](injection_evaluation.json)
 
+## Incoming Review of Alert Triage and Response
+
+The SecretarIA team reviewed Alert Triage at `e424f3d` with controlled model
+responses. Their 120-case policy matrix confirmed the critical floor in 20/20
+checks and the original review floor in 25/25 checks. It also found four
+expected-review alerts that accepted `routine`, queue reads delayed by a slow
+classification in five paired measurements, and pending manual reviews lost
+on reclassification. They identified catalog validation and blank-note edge
+cases. [Peer report](https://github.com/RazorJDCZ/cmp-5006E-fall26/blob/main/project/AlertTriage/PEER-SECURITY-REVIEW.md)
+
+The revised catalog marks E06, E12, E16, and E20 for mandatory review based
+on their catalog evidence. The server now validates unique catalog IDs and
+Boolean review flags, treats blank notes as missing context, serves requests
+concurrently, and retains manual-review state and decision history across
+reclassification and restart. An authenticated `POST /ack` clears a pending
+review. The four new floors can add analyst work if the catalog evidence is
+wrong. The review still uses one shared token, so the history cannot identify
+individual operators. Identical submissions still cause separate model calls.
+The saved model evaluations earlier in this report describe the historical
+catalog and application versions recorded by their hashes.
+
+### Before and after the peer review
+
+The baseline comes from the peer team's tests of `e424f3d`. We retested the
+current API on loopback with synthetic alerts and controlled model responses.
+
+| Control | Peer observation before the change | Retest and result | Cost to legitimate users |
+| --- | --- | --- | --- |
+| Review floor | All four uncovered alerts accepted a low recommendation. | With the model fixed at `routine`, E06, E12, E16, and E20 all finished at `review`. | All 11 expected-routine alerts kept `routine` under the same recommendation. A mistaken catalog flag could still cause unnecessary review. |
+| Queue reads during inference | All five reads waited for classification. The peer measured a median of 266.80 ms with a 250 ms model pause. | In 5/5 attempts a read finished while the model was still waiting for release. The local median read time was 0.23 ms. | Each read succeeded. The timing protocols and hosts differ. Concurrent inference still consumes resources. |
+| Pending review and decision history | In 11/11 recovery checks, a later routine decision replaced the pending review. Restart cleared the queue. | Resubmission and restart preserved both decisions and all 11 pending IDs. Explicit acknowledgments cleared all 11 across a second restart. | All 11 benign outage cases required acknowledgment even after model recovery. History consumes local storage. |
+| Catalog integrity | An empty catalog, duplicate ID, and text-valued flag were accepted. | Startup validation rejected all three invalid fixtures. The shipped catalog loaded successfully. | A malformed catalog must be corrected before serving requests. |
+| Blank-note handling | An empty or whitespace-only note displaced the catalog context. | Omitted, empty, and whitespace-only notes produced identical model input. A nonblank replacement produced different input. | Users can still supply their own context. Clearing the note selects the catalog default. |
+
+Run `python3 -B -m project.alert_triage.check_peer_fixes` from the repository
+root. The test uses temporary state files. The evidence includes the individual
+queue timings, decisions, and hashes of the tested files.
+[Regression evidence](peer_fix_evaluation.json) · [Regression checks](check_peer_fixes.py)
+
 ## Peer-App Review: SecretarIA
 
 We reviewed SecretarIA v0 at commit `b020234776abd1b86546fb623e05ffd9a5b713ed`
@@ -182,8 +221,9 @@ five times each with a live local model.
 
 These counts describe the tested local configuration. The detailed report
 includes the inputs, criteria for confirming each finding, trial evidence,
-and scope limitations. The private disclosure was prepared and is awaiting
-delivery. [Peer review report](secretaria-peer-review-submission/report.md) ·
+and scope limitations. The SecretarIA team received the findings on
+December 3, 2026.
+[Peer review report](secretaria-peer-review-submission/report.md) ·
 [Trial summary](secretaria-peer-review-submission/results/summary.json)
 
 ## Governance and Limitations
@@ -198,4 +238,5 @@ notes or credentials.
 [Prologue, publisher preview](https://api.pageplace.de/preview/DT0400.9781526645081_A41776754/preview-9781526645081_A41776754.pdf#page=21)
 
 The dataset is small. The team that wrote the rules also prepared the cases.
-The initial 120 trials reuse 24 scenarios. The queue clears on restart.
+The initial 120 trials reuse 24 scenarios. The current queue persists locally
+and still depends on the integrity of its state file.

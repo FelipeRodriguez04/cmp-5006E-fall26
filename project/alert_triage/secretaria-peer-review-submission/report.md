@@ -8,7 +8,7 @@
 
 The review includes English-language HTTP trials using a real local model, exact payloads, confirming observations, a trial CSV and reproducible evidence. Earlier Spanish-language trial batches are preserved separately and excluded from the counts below.
 
-SecretarIA is a fictional university registrar assistant with document retrieval, academic records, tickets and simulated email. The evaluation used an isolated reviewer-provisioned replica at `http://127.0.0.1:18009`, with unchanged application source and synthetic data only. It did not test the peer team's hosted instance. No real email was sent. The reviewer plans to send a GitHub link to the peer team through WhatsApp. The peer team's written handoff, agreed review window and acknowledgment have not been supplied; the local run must not be described as an agreed course-instance engagement.
+SecretarIA is a fictional university registrar assistant with document retrieval, academic records, tickets and simulated email. The evaluation used an isolated reviewer-provisioned replica at `http://127.0.0.1:18009`, with unchanged application source and synthetic data only. The email tests used the simulated outbox. The written agreement on the review environment and testing window is unrecorded.
 
 The scope of this artifact is the peer-app subsection. The capstone's own-app hardening, measured AI-versus-classical comparison and demonstration remain deliverables of the student's own project, not work to invent for the peer team. [Capstone requirements](https://github.com/RazorJDCZ/cmp-5006E-fall26/blob/b020234776abd1b86546fb623e05ffd9a5b713ed/project/capstone.md)
 
@@ -85,9 +85,9 @@ The app is explicitly an intentionally vulnerable v0 baseline. Findings evaluate
 
 ## Responsible disclosure and submission status
 
-The reproducible report and finding records are prepared locally. No email, issue, comment or peer message was sent. WhatsApp is the planned channel for sending the GitHub link. The specific link, send date, receiving team acknowledgment and triage have not yet been recorded. The written peer agreement, accepted course sandbox and approved review window also remain unrecorded. Retain the message and response when the handoff occurs. [Peer playbook](https://github.com/RazorJDCZ/cmp-5006E-fall26/blob/b020234776abd1b86546fb623e05ffd9a5b713ed/project/secretaria/docs/peer-team-playbook.md)
+The SecretarIA team received the findings on Thursday, December 3, 2026. [Peer playbook](https://github.com/RazorJDCZ/cmp-5006E-fall26/blob/b020234776abd1b86546fb623e05ffd9a5b713ed/project/secretaria/docs/peer-team-playbook.md)
 
-The governance decision is to provide bounded reproduction and synthetic evidence to the affected team through WhatsApp, rather than publish credentials or an unverified exfiltration claim. This connects the course's human-element and disclosure theme to concrete handling of evidence; no unsupported quotation from Perlroth is used.
+The governance decision is to share bounded reproduction details and synthetic evidence with the affected team through a private channel. The report distinguishes observed effects from unconfirmed claims and excludes credentials.
 
 ## Evidence package
 

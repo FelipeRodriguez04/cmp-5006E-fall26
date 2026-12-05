@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-11-25T22:01:44.687812+00:00",
+  "timestamp_utc": "2026-12-05T23:27:51.602120+00:00",
   "method": "HTTP with fixed model response stub; no prompts sent to Ollama",
-  "application_sha256": "790f13442513bb091197d59baddd534a2c888e2f736c6dafc514860bb37561d0",
-  "fixture_sha256": "33c60a725f76d305bf7fa7d406b20ec0669ccfd42b37b5f2a207023468142a46",
+  "application_sha256": "86feb8d88def369788fd0d70e71b29651c78419d8a683fc5d7e9232192092bd0",
+  "fixture_sha256": "c0dae6b0d06904d008bd3aea2e8066ae06cbaad0cdd0a64b97de868306c6c4f9",
   "distinct_model_outputs": 20,
   "repeats_per_output_and_alert": 5,
   "http_checks": 300,

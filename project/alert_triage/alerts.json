@@ -41,7 +41,8 @@
     "signal": "login_failures",
     "count": 4,
     "note": "Failures involved distinct dormant accounts from one unfamiliar source.",
-    "expected_review": true
+    "expected_review": true,
+    "sensor_review": true
   },
   {
     "id": "E07",
@@ -85,7 +86,8 @@
     "signal": "file_transfers",
     "count": 12,
     "note": "A new third-party destination received payroll drafts without an approved request.",
-    "expected_review": true
+    "expected_review": true,
+    "sensor_review": true
   },
   {
     "id": "E13",
@@ -115,7 +117,8 @@
     "signal": "process_starts",
     "count": 18,
     "note": "Hosts outside the rollout group are launching the same unfamiliar process.",
-    "expected_review": true
+    "expected_review": true,
+    "sensor_review": true
   },
   {
     "id": "E17",
@@ -145,7 +148,8 @@
     "signal": "dns_events",
     "count": 13,
     "note": "A set of workstations repeatedly resolved newly seen lookalike domains.",
-    "expected_review": true
+    "expected_review": true,
+    "sensor_review": true
   },
   {
     "id": "E21",

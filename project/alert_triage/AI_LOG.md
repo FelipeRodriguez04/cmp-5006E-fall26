@@ -92,7 +92,8 @@ and helped set up a local replica with synthetic data. It ran the project's
 functional suite and bounded HTTP trials, including an English-language
 batch. It prepared the review report, trial CSV, reproduction instructions,
 and a private disclosure draft. The target source was unchanged and the
-disclosure was not sent.
+disclosure was prepared during that session. The SecretarIA team received the
+findings on December 3, 2026.
 
 **What I did with it:** I included the English-language trials in the
 capstone. The peer review package contains the test output, trial records,

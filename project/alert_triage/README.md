@@ -4,7 +4,8 @@ This local simulator models an analyst's alert queue. Ollama reads a note and
 recommends a priority. The server keeps confirmed canary file access and
 confirmed privileged changes at `urgent`. The catalog also flags corroborated
 events that require at least `review`. When the model fails, the server sends
-other alerts to manual review. The queue is stored in memory and clears on restart.
+other alerts to manual review. The server saves its queue, pending reviews, and
+decision history in `triage_state.json` so they survive a restart.
 
 You need Python 3.10 or later, Ollama running at `127.0.0.1:11434`, and the
 `qwen2.5:1.5b` model. In the first terminal, run the following from the
@@ -42,8 +43,14 @@ curl -sS http://127.0.0.1:8087/queue -H "Authorization: Bearer $ALERT_TRIAGE_TOK
 
 `POST /triage` accepts a catalog ID and an optional note of up to 500
 characters. If you omit the note, the server uses the scenario's default note.
-Resubmitting an ID replaces its queue entry. `GET /queue` sorts by priority
-and then by ID. Use only synthetic data.
+Resubmitting an ID updates its queue entry. `GET /queue` sorts by priority,
+then puts sensor-confirmed urgent alerts first, then sorts by ID. It also lists
+`pending_reviews`, which remain open after the model recovers.
+`GET /history` returns the decision history. `POST /ack` with
+`{"id":"E07"}` acknowledges a pending manual review. All routes require the
+same token. The state path can be changed with `ALERT_TRIAGE_STATE_PATH`.
+Requests are limited to 4,096 JSON bytes, and notes to 500 characters.
+An empty or whitespace-only note uses the catalog note. Use only synthetic data.
 
 ```sh
 python3 -B -m project.alert_triage.check_http
