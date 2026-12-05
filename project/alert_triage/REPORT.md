@@ -176,7 +176,12 @@ checks and the original review floor in 25/25 checks. It also found four
 expected-review alerts that accepted `routine`, queue reads delayed by a slow
 classification in five paired measurements, and pending manual reviews lost
 on reclassification. They identified catalog validation and blank-note edge
-cases. [Peer report](https://github.com/RazorJDCZ/cmp-5006E-fall26/blob/main/project/AlertTriage/PEER-SECURITY-REVIEW.md)
+cases. [Archived peer report](secretaria-peer-review-received/PEER-SECURITY-REVIEW.md)
+
+The archive contains the peer report, review checks, application, and catalog
+from the SecretarIA team's commit `46f0678b290c48ca746a66b8668c7ce8d1f15d1b`.
+The retests below use the current Alert Triage application and catalog.
+[Original review package at the pinned commit](https://github.com/RazorJDCZ/cmp-5006E-fall26/tree/46f0678b290c48ca746a66b8668c7ce8d1f15d1b/project/AlertTriage)
 
 The revised catalog marks E06, E12, E16, and E20 for mandatory review based
 on their catalog evidence. The server now validates unique catalog IDs and
