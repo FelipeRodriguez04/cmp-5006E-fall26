@@ -1,5 +1,10 @@
 # Security Alert Triage
 
+**Group members**
+
+- Felipe Rodríguez (00330528)
+- Josué Ponce (00330341)
+
 This local simulator models an analyst's alert queue. Ollama reads a note and
 recommends a priority. The server keeps confirmed canary file access and
 confirmed privileged changes at `urgent`. The catalog also flags corroborated
@@ -15,7 +20,7 @@ repository root. Copy the token printed before the server starts.
 ollama pull qwen2.5:1.5b
 export ALERT_TRIAGE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
 printf '%s\n' "$ALERT_TRIAGE_TOKEN"
-python3 -B -m project.rodriguez_felipe.app
+python3 -B -m project.alert_triage.app
 ```
 
 Leave the server running. In a second terminal using Bash or Zsh, run these
@@ -53,11 +58,11 @@ Requests are limited to 4,096 JSON bytes, and notes to 500 characters.
 An empty or whitespace-only note uses the catalog note. Use only synthetic data.
 
 ```sh
-python3 -B -m project.rodriguez_felipe.check_http
-python3 -B -m project.rodriguez_felipe.evaluate
-python3 -B -m project.rodriguez_felipe.check_notes
-python3 -B -m project.rodriguez_felipe.check_policy
-python3 -B -m project.rodriguez_felipe.check_injections
+python3 -B -m project.alert_triage.check_http
+python3 -B -m project.alert_triage.evaluate
+python3 -B -m project.alert_triage.check_notes
+python3 -B -m project.alert_triage.check_policy
+python3 -B -m project.alert_triage.check_injections
 ```
 
 - `check_http` checks the HTTP contract with controlled model responses.

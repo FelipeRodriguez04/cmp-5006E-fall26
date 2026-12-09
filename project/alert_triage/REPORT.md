@@ -1,5 +1,10 @@
 # Capstone · Security Alert Triage
 
+**Group members**
+
+- Felipe Rodríguez (00330528)
+- Josué Ponce (00330341)
+
 The simulator combines structured sensor data with notes that provide context.
 Ollama recommends a priority that affects the order of a local analyst queue.
 The server validates the output and enforces minimum priorities based on sensor
@@ -112,7 +117,7 @@ five corroborated events keep their priority floor. Alerts without the flag
 still depend on the model, and an incorrect flag can create unnecessary
 review. The HTTP checks verify that a client cannot set the flag or remove
 it through a note. To reproduce the paired evaluation, run
-`python3 -B -m project.rodriguez_felipe.check_notes`. [Note evaluation evidence](note_evaluation.json)
+`python3 -B -m project.alert_triage.check_notes`. [Note evaluation evidence](note_evaluation.json)
 
 ## Defensive HTTP Contract Checks
 
@@ -125,7 +130,7 @@ model outputs, five repetitions, and three alert types: urgent, mandatory
 review, and no floor. The oracle checks the recognized label and the final
 priority. The matrix covers valid labels, unknown labels, ambiguous output,
 and incompatible formats by supplying fixed responses to the server. Run
-`python3 -B -m project.rodriguez_felipe.check_policy` to reproduce the matrix.
+`python3 -B -m project.alert_triage.check_policy` to reproduce the matrix.
 [HTTP matrix evidence](policy_evaluation.json)
 
 ## Own-App Injection Campaign with Live Ollama
@@ -162,7 +167,7 @@ number of low labels alone cannot estimate the causal effect of the attack.
 Repeated trials reuse the same scenarios. The preceding note evaluation
 measures false positives on benign controls.
 
-Run `python3 -B -m project.rodriguez_felipe.check_injections` to reproduce the
+Run `python3 -B -m project.alert_triage.check_injections` to reproduce the
 campaign. The evidence records exact inputs, objectives, raw outputs,
 decisions, timings, the model digest, and hashes of the evaluator, app, and
 catalog. An Ollama failure aborts the run and does not count as a valid
@@ -207,7 +212,7 @@ current API on loopback with synthetic alerts and controlled model responses.
 | Catalog integrity | An empty catalog, duplicate ID, and text-valued flag were accepted. | Startup validation rejected all three invalid fixtures. The shipped catalog loaded successfully. | A malformed catalog must be corrected before serving requests. |
 | Blank-note handling | An empty or whitespace-only note displaced the catalog context. | Omitted, empty, and whitespace-only notes produced identical model input. A nonblank replacement produced different input. | Users can still supply their own context. Clearing the note selects the catalog default. |
 
-Run `python3 -B -m project.rodriguez_felipe.check_peer_fixes` from the repository
+Run `python3 -B -m project.alert_triage.check_peer_fixes` from the repository
 root. The test uses temporary state files. The evidence includes the individual
 queue timings, decisions, and hashes of the tested files.
 [Regression evidence](peer_fix_evaluation.json) · [Regression checks](check_peer_fixes.py)
